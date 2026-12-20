@@ -1,0 +1,21 @@
+{
+  "name": "closs-theme",
+  "displayName": "Closs",
+  "publisher": "local",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Closs",
+        "uiTheme": "vs-dark",
+        "path": "./themes/closs-color-theme.json"
+      }
+    ]
+  }
+}

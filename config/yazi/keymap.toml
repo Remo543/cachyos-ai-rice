@@ -1,0 +1,6 @@
+# Closs Yazi Keymap
+
+[mgr]
+prepend_keymap = [
+  { on = [ "M" ], run = "shell 'wl-copy -t text/uri-list <<< \"file://$@\"'", desc = "Copy file URI to clipboard" },
+]

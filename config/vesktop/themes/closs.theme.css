@@ -1,0 +1,96 @@
+/**
+ * @name Closs
+ * @description Neutral graphite palette matching the Closs rice.
+ * @author closs
+ * @version 1.0.0
+ */
+
+html:root:root,
+html .theme-dark,
+html .theme-darker,
+html .theme-midnight,
+html .visual-refresh.theme-dark {
+  --font-primary: "SF Compact Display", sans-serif !important;
+  --font-display: "SF Compact Display", sans-serif !important;
+  --font-headline: "SF Compact Display", sans-serif !important;
+  --font-code: "Terminess Nerd Font", monospace !important;
+
+  /* surfaces (visual refresh) */
+  --background-base-lowest: #0e0e0f !important;
+  --background-base-lower: #0e0e0f !important;
+  --background-base-low: #151516 !important;
+  --background-surface-high: #1c1c1e !important;
+  --background-surface-higher: #1c1c1e !important;
+  --background-surface-highest: #2c2c2e !important;
+  --chat-background-default: #151516 !important;
+  --bg-base-primary: #151516 !important;
+  --bg-base-secondary: #0e0e0f !important;
+  --bg-base-tertiary: #0e0e0f !important;
+  --bg-surface-raised: #1c1c1e !important;
+  --bg-surface-overlay: #1c1c1e !important;
+
+  /* surfaces (legacy names) */
+  --background-primary: #151516 !important;
+  --background-secondary: #0e0e0f !important;
+  --background-secondary-alt: #0e0e0f !important;
+  --background-tertiary: #0e0e0f !important;
+  --background-floating: #1c1c1e !important;
+  --background-nested-floating: #1c1c1e !important;
+  --background-mobile-primary: #151516 !important;
+  --background-mobile-secondary: #0e0e0f !important;
+  --channeltextarea-background: #1c1c1e !important;
+  --modal-background: #1c1c1e !important;
+  --modal-footer-background: #0e0e0f !important;
+  --input-background: #1c1c1e !important;
+  --app-frame-background: #0e0e0f !important;
+
+  --background-modifier-hover: rgba(255, 255, 255, 0.04) !important;
+  --background-modifier-active: rgba(255, 255, 255, 0.07) !important;
+  --background-modifier-selected: rgba(255, 255, 255, 0.08) !important;
+  --background-modifier-accent: #2c2c2e !important;
+  --border-subtle: #1c1c1e !important;
+  --border-faint: #1c1c1e !important;
+
+  /* text */
+  --text-normal: #ebebf0 !important;
+  --text-default: #ebebf0 !important;
+  --text-strong: #ebebf0 !important;
+  --text-muted: #9a9a9f !important;
+  --text-subtle: #9a9a9f !important;
+  --header-primary: #ebebf0 !important;
+  --header-secondary: #9a9a9f !important;
+  --channels-default: #9a9a9f !important;
+  --interactive-normal: #9a9a9f !important;
+  --interactive-hover: #ebebf0 !important;
+  --interactive-active: #ebebf0 !important;
+  --interactive-muted: #636366 !important;
+  --text-link: #94aac2 !important;
+
+  /* accent */
+  --brand-500: #b4bea4 !important;
+  --brand-560: #b4bea4 !important;
+  --brand-experiment: #b4bea4 !important;
+  --brand-experiment-560: #b4bea4 !important;
+  --control-brand-foreground: #b4bea4 !important;
+  --control-brand-foreground-new: #b4bea4 !important;
+  --button-filled-brand-background: #b4bea4 !important;
+  --button-filled-brand-background-hover: #c9d1bb !important;
+  --button-filled-brand-text: #151612 !important;
+  --mention-background: color-mix(in srgb, #b4bea4 12%, transparent) !important;
+  --mention-foreground: #b4bea4 !important;
+  --info-warning-foreground: #d8c38e !important;
+  --text-danger: #d98b80 !important;
+  --status-danger: #d98b80 !important;
+  --status-positive: #a7b98f !important;
+  --status-warning: #d8c38e !important;
+
+  --radius-sm: 8px !important;
+  --radius-md: 12px !important;
+  --radius-lg: 16px !important;
+}
+
+html body,
+html [class^="app_"],
+html [class^="text-"] {
+  font-family: "SF Compact Display", sans-serif !important;
+}

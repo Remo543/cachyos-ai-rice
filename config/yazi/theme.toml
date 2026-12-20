@@ -1,0 +1,118 @@
+# Closs Yazi Theme (ported from yazi.nix)
+
+[indicator]
+padding = { open = "▐", close = "▌" }
+
+[tabs]
+active   = { fg = "#151516", bg = "#b4bea4" }
+inactive = { fg = "#ebebf0", bg = "#0e0e0f" }
+
+[mgr]
+cwd             = { fg = "#b4bea4", italic = true }
+find_keyword    = { fg = "#d98b80", italic = true }
+find_position   = { fg = "#b4bea4", bg = "reset", italic = true }
+marker_selected = { fg = "#b4bea4", bg = "#b4bea4" }
+marker_copied   = { fg = "#d98b80", bg = "#d98b80" }
+marker_cut      = { fg = "#d98b80", bg = "#d98b80" }
+border_symbol   = "│"
+border_style    = { fg = "#0e0e0f" }
+
+[mode]
+normal_main = { fg = "#151516", bg = "#b4bea4", bold = true }
+normal_alt  = { fg = "#b4bea4", bg = "#0e0e0f" }
+select_main = { fg = "#151516", bg = "#d98b80", bold = true }
+select_alt  = { fg = "#d98b80", bg = "#0e0e0f" }
+unset_main  = { fg = "#151516", bg = "#9a9a9f", bold = true }
+unset_alt   = { fg = "#9a9a9f", bg = "#0e0e0f" }
+
+[status]
+sep_left        = { open = " ", close = " " }
+sep_right       = { open = " ", close = " " }
+progress_label  = { fg = "#ebebf0", bold = true }
+progress_normal = { fg = "#151516", bg = "#b4bea4" }
+progress_error  = { fg = "#151516", bg = "#d98b80" }
+perm_type       = { fg = "#b4bea4" }
+perm_read       = { fg = "#ebebf0" }
+perm_write      = { fg = "#d98b80" }
+perm_exec       = { fg = "#b4bea4" }
+perm_sep        = { fg = "#9a9a9f" }
+
+[input]
+border   = { fg = "#b4bea4" }
+title    = { fg = "#b4bea4" }
+value    = { fg = "#ebebf0" }
+selected = { reversed = true }
+
+[pick]
+border   = { fg = "#b4bea4" }
+active   = { fg = "#151516", bg = "#b4bea4" }
+inactive = { fg = "#ebebf0" }
+
+[filetype]
+rules = [
+  { url = "*/", fg = "#b4bea4" },
+  { mime = "image/*", fg = "#ba8baf" },
+  { mime = "{audio,video}/*", fg = "#ba8baf" },
+  { mime = "application/{zip,gzip,x-tar,x-bzip2,x-7z-compressed,x-rar}", fg = "#d98b80" },
+  { url = "*", is = "exec", fg = "#f7ca88" },
+  { url = "*", is = "link", fg = "#86c1b9" },
+  { url = "*", is = "orphan", fg = "#d98b80" },
+  { url = "*", fg = "#ebebf0" },
+]
+
+[icon]
+dirs = [
+  { name = ".git",      text = "", fg = "#d98b80" },
+  { name = "Downloads", text = "", fg = "#dc9656" },
+  { name = "Documents", text = "", fg = "#dc9656" },
+  { name = "Desktop",   text = "", fg = "#b4bea4" },
+  { name = "Music",     text = "", fg = "#ba8baf" },
+  { name = "Pictures",  text = "", fg = "#ba8baf" },
+  { name = "Videos",    text = "", fg = "#ba8baf" },
+]
+
+files = [
+  { name = "Makefile", text = "", fg = "#f7ca88" },
+  { name = "PKGBUILD", text = "", fg = "#b4bea4" },
+]
+
+exts = [
+  { name = "toml", text = "", fg = "#86c1b9" },
+  { name = "yaml", text = "", fg = "#86c1b9" },
+  { name = "yml",  text = "", fg = "#86c1b9" },
+  { name = "json", text = "", fg = "#86c1b9" },
+  { name = "conf", text = "", fg = "#86c1b9" },
+  { name = "sh",   text = "", fg = "#f7ca88" },
+  { name = "zsh",  text = "", fg = "#f7ca88" },
+  { name = "html", text = "", fg = "#f7ca88" },
+  { name = "css",  text = "", fg = "#ba8baf" },
+  { name = "js",   text = "", fg = "#f7ca88" },
+  { name = "ts",   text = "", fg = "#b4bea4" },
+  { name = "qml",  text = "", fg = "#a7b98f" },
+  { name = "rs",   text = "", fg = "#dc9656" },
+  { name = "c",    text = "", fg = "#b4bea4" },
+  { name = "cpp",  text = "", fg = "#b4bea4" },
+  { name = "go",   text = "", fg = "#b4bea4" },
+  { name = "py",   text = "", fg = "#a1b56c" },
+  { name = "lua",  text = "", fg = "#a1b56c" },
+  { name = "rb",   text = "", fg = "#d98b80" },
+  { name = "zip",  text = "", fg = "#d98b80" },
+  { name = "tar",  text = "", fg = "#d98b80" },
+  { name = "gz",   text = "", fg = "#d98b80" },
+  { name = "zst",  text = "", fg = "#d98b80" },
+  { name = "png",  text = "", fg = "#ba8baf" },
+  { name = "jpg",  text = "", fg = "#ba8baf" },
+  { name = "mp4",  text = "", fg = "#ba8baf" },
+  { name = "mp3",  text = "", fg = "#ba8baf" },
+  { name = "pdf",  text = "", fg = "#dc9656" },
+  { name = "md",   text = "", fg = "#ebebf0" },
+  { name = "txt",  text = "", fg = "#ebebf0" },
+]
+
+conds = [
+  { if = "dir",    text = "", fg = "#b4bea4" },
+  { if = "link",   text = "", fg = "#86c1b9" },
+  { if = "orphan", text = "", fg = "#d98b80" },
+  { if = "exec",   text = "", fg = "#f7ca88" },
+  { if = "!dir",   text = "", fg = "#ebebf0" },
+]

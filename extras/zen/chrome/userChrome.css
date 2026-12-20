@@ -1,0 +1,50 @@
+/* Closs palette for Zen Browser */
+:root {
+  --zen-primary-color: #b4bea4 !important;
+  --zen-colors-primary: #1c1c1e !important;
+  --zen-colors-secondary: #2c2c2e !important;
+  --zen-colors-tertiary: #151516 !important;
+  --zen-colors-border: #1c1c1e !important;
+  --zen-colors-border-contrast: #2c2c2e !important;
+  --zen-colors-primary-foreground: #ebebf0 !important;
+  --zen-dialog-background: #1c1c1e !important;
+  --zen-main-browser-background: #0e0e0f !important;
+  --zen-main-browser-background-toolbar: #0e0e0f !important;
+  --zen-themed-toolbar-bg: #0e0e0f !important;
+  --zen-themed-toolbar-bg-transparent: #0e0e0f !important;
+
+  --toolbar-bgcolor: #0e0e0f !important;
+  --toolbar-color: #ebebf0 !important;
+  --toolbar-field-background-color: #1c1c1e !important;
+  --toolbar-field-focus-background-color: #2c2c2e !important;
+  --toolbar-field-color: #ebebf0 !important;
+  --toolbar-field-focus-color: #ebebf0 !important;
+  --toolbarbutton-hover-background: #1c1c1e !important;
+  --toolbarbutton-active-background: #2c2c2e !important;
+  --tab-selected-bgcolor: #1c1c1e !important;
+  --tab-hover-background-color: #1c1c1e !important;
+  --focus-outline-color: #b4bea4 !important;
+
+  --arrowpanel-background: #1c1c1e !important;
+  --arrowpanel-color: #ebebf0 !important;
+  --arrowpanel-border-color: #2c2c2e !important;
+  --panel-separator-color: #2c2c2e !important;
+  --urlbarView-highlight-background: #2c2c2e !important;
+  --urlbarView-highlight-color: #ebebf0 !important;
+  --sidebar-background-color: #0e0e0f !important;
+  --sidebar-text-color: #ebebf0 !important;
+  --lwt-accent-color: #0e0e0f !important;
+  --lwt-text-color: #ebebf0 !important;
+}
+
+#navigator-toolbox,
+#zen-main-app-wrapper,
+#browser {
+  background-color: #0e0e0f !important;
+  background-image: none !important;
+}
+
+::selection {
+  background-color: #b4bea4 !important;
+  color: #151612 !important;
+}

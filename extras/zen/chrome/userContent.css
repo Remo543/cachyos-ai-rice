@@ -1,0 +1,4 @@
+/* Neutral new-tab and about: pages */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home"), url-prefix("about:blank") {
+  body { background-color: #151516 !important; }
+}

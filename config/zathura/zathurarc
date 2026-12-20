@@ -1,0 +1,35 @@
+# Closs Zathura Configuration
+
+set default-bg              "#151516"
+set default-fg              "#ebebf0"
+
+set statusbar-bg            "#0e0e0f"
+set statusbar-fg            "#ebebf0"
+
+set inputbar-bg             "#0e0e0f"
+set inputbar-fg             "#b4bea4"
+
+set highlight-color         "#b4bea480"
+set highlight-active-color  "#d98b80cc"
+
+set completion-bg           "#0e0e0f"
+set completion-fg           "#ebebf0"
+set completion-highlight-bg "#b4bea4"
+set completion-highlight-fg "#151516"
+
+set notification-bg         "#0e0e0f"
+set notification-fg         "#ebebf0"
+set notification-error-bg   "#0e0e0f"
+set notification-error-fg   "#5f3737"
+set notification-warning-bg "#0e0e0f"
+set notification-warning-fg "#b4bea4"
+
+set recolor                 false
+set recolor-lightcolor      "#151516"
+set recolor-darkcolor       "#ebebf0"
+set recolor-keephue         true
+
+set font                    "Terminess Nerd Font 12"
+set guioptions              ""
+set statusbar-h-padding     8
+set statusbar-v-padding     4

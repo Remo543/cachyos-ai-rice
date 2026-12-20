@@ -1,0 +1,79 @@
+/* Closs palette snippet for Obsidian */
+body.theme-dark,
+.theme-dark {
+  --color-base-00: #151516;
+  --color-base-05: #0e0e0f;
+  --color-base-10: #0e0e0f;
+  --color-base-20: #1c1c1e;
+  --color-base-25: #1c1c1e;
+  --color-base-30: #2c2c2e;
+  --color-base-35: #3a3a3c;
+  --color-base-40: #3a3a3c;
+  --color-base-50: #636366;
+  --color-base-60: #9a9a9f;
+  --color-base-70: #9a9a9f;
+  --color-base-100: #ebebf0;
+
+  --color-red: #d98b80;
+  --color-orange: #d6a27c;
+  --color-yellow: #d8c38e;
+  --color-green: #a7b98f;
+  --color-cyan: #93b8b1;
+  --color-blue: #94aac2;
+  --color-purple: #b8a0bc;
+
+  --color-accent: #b4bea4;
+  --color-accent-1: #b4bea4;
+  --color-accent-2: #c9d1bb;
+  --interactive-accent: #b4bea4;
+  --interactive-accent-hover: #c9d1bb;
+  --text-on-accent: #151612;
+
+  --background-primary: #151516;
+  --background-primary-alt: #0e0e0f;
+  --background-secondary: #0e0e0f;
+  --background-secondary-alt: #0e0e0f;
+  --background-modifier-border: #1c1c1e;
+  --background-modifier-border-hover: #2c2c2e;
+  --background-modifier-border-focus: #3a3a3c;
+  --background-modifier-form-field: #1c1c1e;
+  --background-modifier-hover: rgba(255, 255, 255, 0.04);
+  --background-modifier-active-hover: rgba(255, 255, 255, 0.07);
+  --titlebar-background: #0e0e0f;
+  --titlebar-background-focused: #0e0e0f;
+  --tab-container-background: #0e0e0f;
+  --ribbon-background: #0e0e0f;
+  --modal-background: #1c1c1e;
+  --menu-background: #1c1c1e;
+  --code-background: #0e0e0f;
+
+  --text-normal: #ebebf0;
+  --text-muted: #9a9a9f;
+  --text-faint: #636366;
+  --text-accent: #b4bea4;
+  --text-accent-hover: #c9d1bb;
+  --text-error: #d98b80;
+  --text-warning: #d8c38e;
+  --text-success: #a7b98f;
+  --text-selection: color-mix(in srgb, #b4bea4 22%, transparent);
+
+  --link-color: #b4bea4;
+  --link-color-hover: #c9d1bb;
+  --link-external-color: #94aac2;
+  --tag-color: #b4bea4;
+  --tag-background: color-mix(in srgb, #b4bea4 12%, transparent);
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-xl: 18px;
+
+  --font-interface-theme: "SF Compact Display";
+  --font-text-theme: "SF Compact Display";
+  --font-monospace-theme: "Terminess Nerd Font";
+}
+
+.vertical-tab-content .setting-page-titlebar {
+  background-color: var(--background-primary);
+  box-shadow: 0 var(--size-4-2) var(--size-4-2) 0 var(--background-primary);
+}
