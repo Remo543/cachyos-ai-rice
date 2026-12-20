@@ -27,9 +27,9 @@ chmod +x install.sh
 
 ### Installer Flags
 
-- `./install.sh` — Full installation (`pacman` + `paru`/`yay` packages, dotfile backup & deployment, services, GTK/Qt/Fonts, and app themes)
-- `./install.sh --no-extra-apps` — Install core desktop, terminal, and toolkit packages + all dotfiles, without installing Zen Browser / Vesktop / VS Code / Obsidian / Spotify
-- `./install.sh --dotfiles-only` — Only deploy dotfiles and themes (skip package installation)
+- `./install.sh` — Full installation (**automatically removes preinstalled CachyOS Noctalia shell** packages/services/configs, installs `pacman` + `paru`/`yay` packages, backs up & deploys dotfiles, configures GTK/Qt/Fonts/services, applies app themes, and hot-launches Closs if run inside Hyprland)
+- `./install.sh --no-extra-apps` — Wipe Noctalia and install core desktop, terminal, and toolkit packages + all dotfiles, without installing Zen Browser / Vesktop / VS Code / Obsidian / Spotify
+- `./install.sh --dotfiles-only` — Stop/wipe Noctalia user configs/services and deploy Closs dotfiles & themes (skip package installation/removal)
 
 Any pre-existing configs in `~/.config` or `~/` are automatically backed up to `~/.config-backup-closs-<timestamp>/`.
 

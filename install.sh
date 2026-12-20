@@ -37,10 +37,48 @@ if [ "$(id -u)" -eq 0 ]; then
   error "Do not run install.sh as root. Run it as your regular user (it will prompt for sudo when needed)."
 fi
 
-# ── 1. Package Installation (CachyOS / Arch) ────────────────────────────────
+# ── 1. Wipe Preinstalled CachyOS Noctalia Shell ─────────────────────────────
+info "Removing preinstalled CachyOS Noctalia shell..."
+
+# Stop & disable any user systemd units for Noctalia
+systemctl --user disable --now noctalia.service noctalia-shell.service 2>/dev/null || true
+rm -f "$HOME/.config/systemd/user/noctalia.service" \
+      "$HOME/.config/systemd/user/noctalia-shell.service" \
+      "$HOME/.config/systemd/user/"*.wants/noctalia*.service 2>/dev/null || true
+systemctl --user daemon-reload 2>/dev/null || true
+
+# Terminate running Noctalia processes (native v5+ binary or v4 Quickshell)
+pkill -x noctalia 2>/dev/null || true
+pkill -f "[n]octalia-shell" 2>/dev/null || true
+pkill -f "[q]s -c noctalia" 2>/dev/null || true
+
+# Uninstall Noctalia & CachyOS Noctalia meta-packages without removing shared Hyprland deps
 if [ "$DOTFILES_ONLY" -eq 0 ]; then
   command -v pacman >/dev/null 2>&1 || error "pacman not found. Are you running on CachyOS / Arch Linux?"
 
+  mapfile -t NOCTALIA_PKGS < <(pacman -Qq 2>/dev/null | grep -E '^(cachyos-hypr-noctalia|cachyos-hyprland-settings|noctalia(-.*)?)$' || true)
+  if [ "${#NOCTALIA_PKGS[@]}" -gt 0 ]; then
+    step "Uninstalling Noctalia packages: ${NOCTALIA_PKGS[*]}"
+    sudo pacman -R --noconfirm "${NOCTALIA_PKGS[@]}" 2>/dev/null || \
+      sudo pacman -Rdd --noconfirm "${NOCTALIA_PKGS[@]}" || true
+  else
+    step "No Noctalia packages found in pacman."
+  fi
+fi
+
+# Wipe Noctalia configs, Quickshell Noctalia profiles, XDG autostart entries, caches & state
+rm -rf "$HOME/.config/noctalia" \
+       "$HOME/.config/quickshell/noctalia-shell" \
+       "$HOME/.config/quickshell/noctalia" \
+       "$HOME/.cache/noctalia" \
+       "$HOME/.cache/quickshell/noctalia"* \
+       "$HOME/.local/share/noctalia" \
+       "$HOME/.local/state/noctalia" \
+       "$HOME/.config/autostart/noctalia"*.desktop 2>/dev/null || true
+step "Noctalia shell wiped."
+
+# ── 2. Package Installation (CachyOS / Arch) ────────────────────────────────
+if [ "$DOTFILES_ONLY" -eq 0 ]; then
   info "Installing official CachyOS / Arch repository packages..."
   PACMAN_PKGS=(
     # Hyprland & Quickshell desktop core
@@ -138,6 +176,8 @@ if [ "$DOTFILES_ONLY" -eq 0 ]; then
   )
 
   sudo pacman -S --needed "${PACMAN_PKGS[@]}"
+  # Mark all core packages explicit so removing cachyos-hypr-noctalia never leaves Hyprland/Kitty as orphans
+  sudo pacman -D --asexplicit "${PACMAN_PKGS[@]}" >/dev/null 2>&1 || true
 
   # Power profiles support for the Closs island "Power Mode" tile (avoid conflict with tuned-ppd / tlp)
   if ! pacman -Qq power-profiles-daemon tuned-ppd tlp >/dev/null 2>&1; then
@@ -195,7 +235,7 @@ if [ "$DOTFILES_ONLY" -eq 0 ]; then
   fi
 fi
 
-# ── 2. Backup & Deploy Dotfiles ─────────────────────────────────────────────
+# ── 3. Backup & Deploy Dotfiles ─────────────────────────────────────────────
 info "Deploying Closs configuration files..."
 mkdir -p "$HOME/.config" "$HOME/.local/bin" "$HOME/Pictures/wallpapers" "$HOME/Pictures/screenshots"
 
@@ -257,7 +297,7 @@ fi
 # Make Hyprland & helper scripts executable
 chmod +x "$HOME/.config/hypr/scripts/"*.sh "$REPO_DIR/scripts/"*.sh
 
-# ── 3. Wallpapers & Lock Screen Cache ───────────────────────────────────────
+# ── 4. Wallpapers & Lock Screen Cache ───────────────────────────────────────
 info "Installing bundled wallpapers..."
 cp -n "$REPO_DIR/assets/wallpapers/"* "$HOME/Pictures/wallpapers/" 2>/dev/null || \
   cp -f "$REPO_DIR/assets/wallpapers/"* "$HOME/Pictures/wallpapers/"
@@ -266,7 +306,7 @@ mkdir -p "$HOME/.cache/closs"
 ln -sfn "$HOME/Pictures/wallpapers/bedroom.jpg" "$HOME/.cache/closs/lock-wallpaper"
 [ -f "$HOME/.face" ] || cp -f "$REPO_DIR/assets/face.jpg" "$HOME/.face"
 
-# ── 4. GTK / dconf / Font Cache ─────────────────────────────────────────────
+# ── 5. GTK / dconf / Font Cache ─────────────────────────────────────────────
 info "Applying GTK / libadwaita dconf preferences & rebuilding font cache..."
 if command -v gsettings >/dev/null 2>&1; then
   gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
@@ -285,7 +325,7 @@ fi
 
 command -v fc-cache >/dev/null 2>&1 && fc-cache -f >/dev/null 2>&1 || true
 
-# ── 5. System & User Services ───────────────────────────────────────────────
+# ── 6. System & User Services ───────────────────────────────────────────────
 info "Configuring systemd services..."
 if [ "$DOTFILES_ONLY" -eq 0 ]; then
   sudo systemctl enable --now NetworkManager.service 2>/dev/null || true
@@ -312,11 +352,18 @@ fi
 systemctl --user daemon-reload 2>/dev/null || true
 systemctl --user enable closs.service 2>/dev/null || true
 
-# ── 6. Apply App Themes (VS Code, Vesktop, Zen, Spicetify, Obsidian) ────────
+# If running live inside Hyprland right now, reload Hyprland and start Closs immediately
+if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v hyprctl >/dev/null 2>&1; then
+  info "Active Hyprland session detected — reloading Hyprland and launching Closs island..."
+  hyprctl reload >/dev/null 2>&1 || true
+  "$HOME/.config/hypr/scripts/autostart.sh" >/dev/null 2>&1 &
+fi
+
+# ── 7. Apply App Themes (VS Code, Vesktop, Zen, Spicetify, Obsidian) ────────
 info "Applying Closs themes to desktop apps..."
 "$REPO_DIR/scripts/apply-app-themes.sh"
 
-# ── 7. Set Zsh as Default Login Shell ───────────────────────────────────────
+# ── 8. Set Zsh as Default Login Shell ───────────────────────────────────────
 if command -v zsh >/dev/null 2>&1 && [ "${SHELL:-}" != "/usr/bin/zsh" ] && [ "${SHELL:-}" != "/bin/zsh" ]; then
   info "Setting Zsh as default login shell..."
   chsh -s /usr/bin/zsh || warn "Could not change shell automatically; run: chsh -s /usr/bin/zsh"
